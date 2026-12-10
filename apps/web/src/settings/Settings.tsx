@@ -364,6 +364,7 @@ export interface Settings {
     "Electron.warnBeforeExit": IBaseSetting<boolean>;
     "Electron.alwaysShowMenuBar": IBaseSetting<boolean>;
     "Electron.showTrayIcon": IBaseSetting<boolean>;
+    "Electron.monochromeTrayIcon": IBaseSetting<boolean>;
     "Electron.enableHardwareAcceleration": IBaseSetting<boolean>;
     "Electron.enableContentProtection": IBaseSetting<boolean>;
     "mediaPreviewConfig": IBaseSetting<MediaPreviewConfig>;
@@ -1516,6 +1517,11 @@ export const SETTINGS: Settings = {
         supportedLevels: [SettingLevel.PLATFORM],
         displayName: _td("settings|preferences|enable_tray_icon"),
         default: true,
+    },
+    "Electron.monochromeTrayIcon": {
+        supportedLevels: [SettingLevel.PLATFORM],
+        displayName: _td("settings|preferences|monochrome_tray_icon"),
+        default: false,
     },
     "Electron.enableHardwareAcceleration": {
         supportedLevels: [SettingLevel.PLATFORM],

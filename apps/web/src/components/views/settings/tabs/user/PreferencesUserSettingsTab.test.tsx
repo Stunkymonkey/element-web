@@ -109,6 +109,28 @@ describe("PreferencesUserSettingsTab", () => {
         expect(spellCheckEnableFn).toHaveBeenCalledWith(true);
     });
 
+    describe("monochrome tray icon", () => {
+        const LABEL = "Use a monochrome tray icon";
+
+        it("is not shown if the platform does not support it", () => {
+            renderTab();
+            expect(screen.queryByRole("switch", { name: LABEL })).not.toBeInTheDocument();
+        });
+
+        it("can be enabled", async () => {
+            const setSettingValue = vi.fn();
+            PlatformPeg.get()!.supportsSetting = vi.fn(
+                (settingName?: string) => settingName === undefined || settingName === "Electron.monochromeTrayIcon",
+            );
+            PlatformPeg.get()!.setSettingValue = setSettingValue;
+
+            renderTab();
+            await userEvent.click(await screen.findByRole("switch", { name: LABEL }));
+
+            expect(setSettingValue).toHaveBeenCalledWith("Electron.monochromeTrayIcon", true);
+        });
+    });
+
     describe("send read receipts", () => {
         beforeEach(() => {
             stubClient();

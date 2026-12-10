@@ -385,6 +385,11 @@ export default class PreferencesUserSettingsTab extends React.Component<EmptyObj
 
                         <SettingsFlag name="Electron.showTrayIcon" level={SettingLevel.PLATFORM} hideIfCannotSet />
                         <SettingsFlag
+                            name="Electron.monochromeTrayIcon"
+                            level={SettingLevel.PLATFORM}
+                            hideIfCannotSet
+                        />
+                        <SettingsFlag
                             name="Electron.enableHardwareAcceleration"
                             level={SettingLevel.PLATFORM}
                             hideIfCannotSet
