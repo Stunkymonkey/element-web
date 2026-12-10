@@ -187,7 +187,7 @@ const config: Omit<Writable<Configuration>, "electronFuses" | "publish"> & {
         // pkcs11js is compiled from source on install, its sources are not needed at runtime
         "!**/node_modules/pkcs11js/{src,includes}",
     ],
-    extraResources: ["build/icon.*", "webapp.asar"],
+    extraResources: ["build/icon.*", "build/icon-monochrome.*", "webapp.asar"],
     extraMetadata: {
         name: variant.name,
         productName: variant.productName,
