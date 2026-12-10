@@ -8,9 +8,10 @@ Please see LICENSE files in the repository root for full details.
 import { app, ipcMain, type IpcMainEvent, nativeImage } from "electron";
 
 import { _t } from "./language-helper.js";
+import * as tray from "./tray.js";
 
 // Handles calculating the correct "badge" for the window, for notifications and error states.
-// Tray icon updates are handled in tray.ts
+// Tray icon updates are handled in tray.ts, which also gets the badge image to draw on the monochrome icon.
 
 if (process.platform === "win32") {
     // We only use setOverlayIcon on Windows as it's only supported on that platform, but has good support
@@ -33,17 +34,20 @@ if (process.platform === "win32") {
             } else {
                 global.mainWindow?.setOverlayIcon(null, "");
             }
+            void tray.setBadge(imageBuffer ?? null);
         },
     );
 } else {
     // only set badgeCount on Mac/Linux, the docs say that only those platforms support it but turns out Electron
     // has some Windows support too, and in some Windows environments this leads to two badges rendering atop
     // each other. See https://github.com/vector-im/element-web/issues/16942
-    ipcMain.on("setBadgeCount", function (_ev: IpcMainEvent, count: number): void {
+    ipcMain.on("setBadgeCount", function (_ev: IpcMainEvent, count: number, imageBuffer?: Buffer): void {
         if (count === 0) {
             // Flash frame is set to true in ipc.ts "loudNotification"
             global.mainWindow?.flashFrame(false);
         }
         app.badgeCount = count;
+        // The badge image is only sent on platforms with a tray, see supportsBadgeOverlay in preload.cts
+        void tray.setBadge(imageBuffer ?? null);
     });
 }

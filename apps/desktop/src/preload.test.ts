@@ -88,3 +88,22 @@ describe("preload getMainProcessLogs", () => {
         expect(invoke).toHaveBeenLastCalledWith("getMainProcessLogs");
     });
 });
+
+describe("preload initialise", () => {
+    let initialise: () => Promise<{ supportsBadgeOverlay: boolean }>;
+
+    beforeAll(async () => {
+        await import("./preload.cts");
+        ({ initialise } = exposed.get("electron") as { initialise: typeof initialise });
+        invoke.mockResolvedValue({ protocol: "element", sessionId: "session" });
+    });
+
+    it.each([
+        ["win32", true],
+        ["linux", true],
+        ["darwin", false],
+    ])("on %s supportsBadgeOverlay is %s", async (platform, expected) => {
+        vi.spyOn(process, "platform", "get").mockReturnValue(platform as NodeJS.Platform);
+        await expect(initialise()).resolves.toMatchObject({ supportsBadgeOverlay: expected });
+    });
+});

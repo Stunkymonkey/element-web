@@ -100,6 +100,8 @@ interface StoreData {
     safeStorageBackendMigrate?: boolean;
     /** whether to open the app at login minimised, only valid when app.openAtLogin is true */
     openAtLoginMinimised: boolean;
+    /** whether to show the monochrome tray icon instead of the coloured one */
+    monochromeTrayIcon: boolean;
 }
 
 /**
@@ -361,6 +363,10 @@ class Store extends ElectronStore<StoreData> {
                 openAtLoginMinimised: {
                     type: "boolean",
                     default: true,
+                },
+                monochromeTrayIcon: {
+                    type: "boolean",
+                    default: false,
                 },
             },
         });

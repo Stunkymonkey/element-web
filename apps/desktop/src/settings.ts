@@ -66,6 +66,19 @@ const Settings: Record<string, Setting> = {
             Store.instance?.set("minimizeToTray", value);
         },
     },
+    "Electron.monochromeTrayIcon": {
+        // Things other than Mac support tray icons
+        supported(): boolean {
+            return process.platform !== "darwin";
+        },
+        async read(): Promise<any> {
+            return tray.isMonochrome();
+        },
+        async write(value: any): Promise<void> {
+            Store.instance?.set("monochromeTrayIcon", value);
+            await tray.refreshIcon();
+        },
+    },
     "Electron.enableHardwareAcceleration": {
         async read(): Promise<any> {
             return !Store.instance?.get("disableHardwareAcceleration");

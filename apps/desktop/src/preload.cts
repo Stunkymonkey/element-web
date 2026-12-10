@@ -69,7 +69,10 @@ contextBridge.exposeInMainWorld("electron", {
             ipcRenderer.invoke("getConfig"),
             ipcRenderer.invoke("getSupportedSettings"),
         ]);
-        return { protocol, sessionId, config, supportedSettings, supportsBadgeOverlay: process.platform === "win32" };
+        // Windows shows the badge as an overlay on the taskbar icon, and all platforms with a tray (so not macOS)
+        // can draw it on the monochrome tray icon. This does not depend on the setting so it can be changed at runtime.
+        const supportsBadgeOverlay = process.platform !== "darwin";
+        return { protocol, sessionId, config, supportedSettings, supportsBadgeOverlay };
     },
 
     async setSettingValue(settingName: string, value: any): Promise<void> {
